@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MediCare+ | Smart Healthcare</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --blue-dark: #1a3a8f;
+      --blue-mid: #2155cd;
+      --blue-light: #3b82f6;
+      --blue-pale: #e8f0fe;
+      --accent: #ff6b35;
+      --green: #22c55e;
+      --white: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --card-bg: #f0f5ff;
+      --radius: 20px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: 'Nunito', sans-serif; color: var(--text); background: #f5f8ff; }
+
+    /* NAV */
+    nav {
+      background: var(--white);
+      padding: 14px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 16px rgba(33,85,205,0.08);
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 10px; }
+    .logo-icon {
+      width: 42px; height: 42px; background: var(--blue-mid);
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+    }
+    .logo-icon svg { width: 24px; height: 24px; fill: white; }
+    .logo-text { font-size: 1.4rem; font-weight: 900; color: var(--blue-dark); }
+    .logo-text span { color: var(--blue-light); }
+    nav ul { list-style: none; display: flex; gap: 30px; }
+    nav ul a { text-decoration: none; color: var(--text); font-weight: 600; font-size: 0.95rem; transition: color .2s; }
+    nav ul a:hover { color: var(--blue-mid); }
+    .nav-btns { display: flex; gap: 10px; }
+    .btn-outline {
+      padding: 9px 22px; border: 2px solid var(--blue-mid);
+      border-radius: 50px; color: var(--blue-mid); font-weight: 700;
+      font-family: 'Nunito', sans-serif; cursor: pointer; background: transparent;
+      font-size: 0.9rem; transition: all .2s;
+    }
+    .btn-outline:hover { background: var(--blue-mid); color: white; }
+    .btn-primary {
+      padding: 9px 22px; background: var(--blue-mid);
+      border-radius: 50px; color: white; font-weight: 700;
+      font-family: 'Nunito', sans-serif; cursor: pointer; border: none;
+      font-size: 0.9rem; transition: all .2s;
+    }
+    .btn-primary:hover { background: var(--blue-dark); transform: translateY(-1px); }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, var(--blue-dark) 0%, var(--blue-mid) 60%, var(--blue-light) 100%);
+      padding: 60px 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 40px;
+      overflow: hidden;
+      min-height: 500px;
+    }
+    .hero-text { color: white; max-width: 540px; padding-bottom: 20px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: white; border-radius: 50px;
+      padding: 6px 18px; font-size: 0.85rem; font-weight: 700;
+      margin-bottom: 22px; backdrop-filter: blur(8px);
+    }
+    .hero-title { font-family: 'Playfair Display', serif; font-size: 3rem; line-height: 1.15; margin-bottom: 18px; }
+    .hero-title span { color: #90c8ff; }
+    .hero-desc { font-size: 1.05rem; opacity: 0.88; line-height: 1.7; margin-bottom: 32px; }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn-white {
+      padding: 14px 32px; background: white; border-radius: 50px;
+      color: var(--blue-dark); font-weight: 800; font-family: 'Nunito', sans-serif;
+      cursor: pointer; border: none; font-size: 1rem;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.15); transition: all .2s;
+    }
+    .btn-white:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(0,0,0,0.2); }
+    .btn-ghost {
+      padding: 14px 32px; background: rgba(255,255,255,0.15);
+      border-radius: 50px; color: white; font-weight: 700;
+      font-family: 'Nunito', sans-serif; cursor: pointer;
+      border: 2px solid rgba(255,255,255,0.4); font-size: 1rem; transition: all .2s;
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.25); }
+    .hero-img-wrap {
+      flex: 0 0 520px;
+      max-width: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+    }
+    .hero-img-wrap img {
+      width: 100%;
+      max-width: 520px;
+      height: auto;
+      border-radius: 20px;
+      object-fit: cover;
+      box-shadow: 0 -10px 40px rgba(0,0,0,0.2);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: white;
+      padding: 28px 5%;
+      display: flex;
+      justify-content: space-around;
+      align-items: center;
+      box-shadow: 0 4px 20px rgba(33,85,205,0.07);
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-size: 2rem; font-weight: 900; color: var(--blue-mid); }
+    .stat-label { font-size: 0.85rem; color: var(--text-light); font-weight: 600; margin-top: 2px; }
+
+    /* SERVICES */
+    .section { padding: 70px 5%; }
+    .section-header { text-align: center; margin-bottom: 48px; }
+    .section-tag {
+      display: inline-block;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      border-radius: 50px;
+      padding: 5px 18px;
+      font-size: 0.82rem; font-weight: 800;
+      letter-spacing: 1px; margin-bottom: 14px;
+    }
+    .section-title { font-family: 'Playfair Display', serif; font-size: 2.1rem; color: var(--text); margin-bottom: 12px; }
+    .section-desc { color: var(--text-light); font-size: 1rem; max-width: 520px; margin: 0 auto; line-height: 1.65; }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 24px;
+    }
+    .service-card {
+      background: white;
+      border-radius: var(--radius);
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 2px 16px rgba(33,85,205,0.07);
+      transition: all .3s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+    .service-card:hover {
+      border-color: var(--blue-light);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 32px rgba(33,85,205,0.15);
+    }
+    .service-icon {
+      width: 64px; height: 64px;
+      border-radius: 18px;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 18px;
+      font-size: 1.8rem;
+    }
+    .service-name { font-weight: 800; font-size: 1rem; color: var(--text); margin-bottom: 8px; }
+    .service-desc { font-size: 0.85rem; color: var(--text-light); line-height: 1.55; }
+
+    /* DOCTORS */
+    .doctors-section { background: var(--blue-pale); }
+    .doctors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+    }
+    .doctor-card {
+      background: white;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: 0 2px 16px rgba(33,85,205,0.08);
+      transition: all .3s;
+    }
+    .doctor-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(33,85,205,0.15); }
+    .doctor-img {
+      width: 100%; height: 200px; object-fit: cover; object-position: top;
+      background: var(--blue-pale);
+    }
+    .doctor-info { padding: 18px 20px; }
+    .doctor-name { font-weight: 800; font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+    .doctor-spec { font-size: 0.82rem; color: var(--blue-mid); font-weight: 700; margin-bottom: 10px; }
+    .doctor-rating { display: flex; align-items: center; gap: 4px; font-size: 0.82rem; color: var(--text-light); margin-bottom: 14px; }
+    .stars { color: #f59e0b; }
+    .btn-book {
+      width: 100%; padding: 10px; background: var(--blue-mid);
+      border-radius: 50px; color: white; font-weight: 700;
+      font-family: 'Nunito', sans-serif; border: none; cursor: pointer;
+      font-size: 0.88rem; transition: all .2s;
+    }
+    .btn-book:hover { background: var(--blue-dark); }
+
+    /* HOW IT WORKS */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 30px;
+      position: relative;
+    }
+    .step-card {
+      text-align: center;
+      padding: 32px 20px;
+    }
+    .step-num {
+      width: 56px; height: 56px;
+      background: var(--blue-mid);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-weight: 900; font-size: 1.2rem;
+      margin: 0 auto 18px;
+    }
+    .step-title { font-weight: 800; font-size: 1.05rem; margin-bottom: 10px; color: var(--text); }
+    .step-desc { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+
+    /* TESTIMONIALS */
+    .testimonials-section { background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid)); padding: 70px 5%; }
+    .testimonials-section .section-title { color: white; }
+    .testimonials-section .section-tag { background: rgba(255,255,255,0.15); color: white; }
+    .testimonials-section .section-desc { color: rgba(255,255,255,0.75); }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testimonial-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: var(--radius);
+      padding: 28px;
+      color: white;
+    }
+    .testimonial-text { font-size: 0.95rem; line-height: 1.7; opacity: 0.9; margin-bottom: 20px; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .author-avatar {
+      width: 44px; height: 44px; border-radius: 50%;
+      object-fit: cover; object-position: top;
+      border: 2px solid rgba(255,255,255,0.4);
+    }
+    .author-name { font-weight: 800; font-size: 0.95rem; }
+    .author-role { font-size: 0.78rem; opacity: 0.65; }
+
+    /* CTA */
+    .cta-section {
+      padding: 80px 5%;
+      text-align: center;
+      background: white;
+    }
+    .cta-title { font-family: 'Playfair Display', serif; font-size: 2.2rem; color: var(--text); margin-bottom: 14px; }
+    .cta-desc { color: var(--text-light); font-size: 1rem; max-width: 480px; margin: 0 auto 32px; line-height: 1.65; }
+    .cta-actions { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+    .btn-cta {
+      padding: 16px 40px; background: var(--blue-mid);
+      border-radius: 50px; color: white; font-weight: 800;
+      font-family: 'Nunito', sans-serif; border: none; cursor: pointer;
+      font-size: 1rem; transition: all .2s;
+    }
+    .btn-cta:hover { background: var(--blue-dark); transform: translateY(-2px); }
+
+    /* FOOTER */
+    footer {
+      background: var(--blue-dark);
+      color: white;
+      padding: 50px 5% 24px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+    .footer-logo { font-size: 1.3rem; font-weight: 900; margin-bottom: 14px; }
+    .footer-desc { font-size: 0.88rem; opacity: 0.65; line-height: 1.7; }
+    .footer-heading { font-weight: 800; margin-bottom: 16px; font-size: 0.95rem; }
+    .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-links a { color: rgba(255,255,255,0.65); text-decoration: none; font-size: 0.88rem; transition: color .2s; }
+    .footer-links a:hover { color: white; }
+    .footer-bottom { border-top: 1px solid rgba(255,255,255,0.12); padding-top: 20px; text-align: center; font-size: 0.82rem; opacity: 0.55; }
+
+    @media (max-width: 768px) {
+      nav {
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 16px 4%;
+        gap: 12px;
+      }
+      .logo {
+        width: 100%;
+        justify-content: center;
+      }
+      .nav-btns {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+      }
+      .nav-btns button {
+        min-width: 140px;
+      }
+      nav ul { display: none; }
+      .hero { flex-direction: column; align-items: center; padding: 30px 4% 24px; min-height: auto; gap: 24px; }
+      .hero-text { padding-bottom: 20px; text-align: center; width: 100%; max-width: 720px; }
+      .hero-actions { justify-content: center; }
+      .hero-img-wrap { max-width: 100%; width: 100%; }
+      .hero-img-wrap img { width: 100%; height: auto; border-radius: 20px; }
+      .hero-title { font-size: 2rem; }
+      .stats-bar { flex-direction: column; align-items: stretch; gap: 16px; }
+      .section { padding: 60px 4%; }
+      .section-header { margin-bottom: 36px; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 520px) {
+      .hero { padding: 24px 4% 20px; }
+      .hero-title { font-size: 1.8rem; }
+      .hero-desc { font-size: 1rem; }
+      .section { padding: 50px 4%; }
+      .services-grid, .doctors-grid, .steps-grid, .testimonials-grid { gap: 18px; }
+      .service-card, .doctor-card, .step-card, .testimonial-card { padding: 22px; }
+      .footer-grid { grid-template-columns: 1fr; gap: 24px; }
+      .footer-links { gap: 8px; }
+    }
+    @media (max-width: 420px) {
+      .hero-actions { flex-direction: column; align-items: stretch; }
+      .hero-actions button, .btn-primary, .btn-outline { width: 100%; }
+      .nav-btns { gap: 8px; }
+      .services-grid, .doctors-grid, .steps-grid, .testimonials-grid { grid-template-columns: 1fr; }
+      .footer { padding: 40px 4% 24px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">
+    <div class="logo-icon">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2v-4h-2V8h2v4h2v2z"/></svg>
+    </div>
+    <div class="logo-text">Medi<span>Care+</span></div>
+  </div>
+  <ul>
+    <li><a href="index.html">Home</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#doctors">Doctors</a></li>
+    <li><a href="booking.html">Book Appointment</a></li>
+  </ul>
+  <div class="nav-btns">
+    <button class="btn-outline" onclick="location.href='dashboard.html'">My Dashboard</button>
+    <button class="btn-primary" onclick="location.href='booking.html'">Book Now</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">🏥 Pakistan's Trusted Healthcare Platform</div>
+    <h1 class="hero-title">Your Health, <span>Our Priority</span> — Always</h1>
+    <p class="hero-desc">Book specialist appointments, manage your health records, and get expert care — all in one seamless platform built for modern healthcare.</p>
+    <div class="hero-actions">
+      <button class="btn-white" onclick="location.href='booking.html'">📅 Book Appointment</button>
+      <button class="btn-ghost" onclick="location.href='dashboard.html'">View Dashboard</button>
+    </div>
+  </div>
+  <div class="hero-img-wrap">
+    <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=600&q=80" alt="Healthcare professionals"/>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Specialist Doctors</div></div>
+  <div class="stat"><div class="stat-num">50K+</div><div class="stat-label">Patients Treated</div></div>
+  <div class="stat"><div class="stat-num">20+</div><div class="stat-label">Departments</div></div>
+  <div class="stat"><div class="stat-num">4.9★</div><div class="stat-label">Patient Rating</div></div>
+  <div class="stat"><div class="stat-num">24/7</div><div class="stat-label">Emergency Care</div></div>
+</div>
+
+<!-- SERVICES -->
+<section class="section" id="services">
+  <div class="section-header">
+    <div class="section-tag">OUR SPECIALTIES</div>
+    <h2 class="section-title">World-Class Medical Services</h2>
+    <p class="section-desc">From routine check-ups to advanced surgical procedures, we provide comprehensive care across all major medical disciplines.</p>
+  </div>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon" style="background:#e8f0fe">❤️</div>
+      <div class="service-name">Cardiology</div>
+      <div class="service-desc">Expert heart care including ECG, Echo, and cardiac surgery.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#fef3c7">🧠</div>
+      <div class="service-name">Neurology</div>
+      <div class="service-desc">Brain & nervous system specialists using cutting-edge diagnostics.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#dcfce7">🦴</div>
+      <div class="service-name">Orthopedics</div>
+      <div class="service-desc">Joint replacement, spine surgery, and sports injury treatment.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#fce7f3">👁️</div>
+      <div class="service-name">Ophthalmology</div>
+      <div class="service-desc">LASIK, cataract surgery, and full eye health services.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#e0f2fe">🩺</div>
+      <div class="service-name">General Medicine</div>
+      <div class="service-desc">Preventive care, check-ups, and chronic disease management.</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon" style="background:#fdf4ff">👶</div>
+      <div class="service-name">Pediatrics</div>
+      <div class="service-desc">Compassionate care for newborns, children, and adolescents.</div>
+    </div>
+  </div>
+</section>
+
+<!-- DOCTORS -->
+<section class="section doctors-section" id="doctors">
+  <div class="section-header">
+    <div class="section-tag">MEET OUR TEAM</div>
+    <h2 class="section-title">Our Top Specialists</h2>
+    <p class="section-desc">Board-certified doctors with decades of combined experience, dedicated to your wellbeing.</p>
+  </div>
+  <div class="doctors-grid">
+    <div class="doctor-card">
+      <img class="doctor-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=400&q=80&fit=crop&crop=faces" alt="Dr. Ahmed"/>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Ahsan Malik</div>
+        <div class="doctor-spec">Senior Cardiologist</div>
+        <div class="doctor-rating"><span class="stars">★★★★★</span> 4.9 (312 reviews)</div>
+        <button class="btn-book" onclick="location.href='booking.html'">Book Appointment</button>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img class="doctor-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=400&q=80&fit=crop&crop=faces" alt="Dr. Sara"/>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Sara Rehman</div>
+        <div class="doctor-spec">Neurologist</div>
+        <div class="doctor-rating"><span class="stars">★★★★★</span> 4.8 (247 reviews)</div>
+        <button class="btn-book" onclick="location.href='booking.html'">Book Appointment</button>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img class="doctor-img" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=400&q=80&fit=crop&crop=faces" alt="Dr. Usman"/>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Usman Tariq</div>
+        <div class="doctor-spec">Orthopedic Surgeon</div>
+        <div class="doctor-rating"><span class="stars">★★★★★</span> 4.9 (198 reviews)</div>
+        <button class="btn-book" onclick="location.href='booking.html'">Book Appointment</button>
+      </div>
+    </div>
+    <div class="doctor-card">
+      <img class="doctor-img" src="https://images.unsplash.com/photo-1594824476967-48c8b964273f?w=400&q=80&fit=crop&crop=faces" alt="Dr. Amna"/>
+      <div class="doctor-info">
+        <div class="doctor-name">Dr. Amna Siddiqui</div>
+        <div class="doctor-spec">Pediatrician</div>
+        <div class="doctor-rating"><span class="stars">★★★★★</span> 5.0 (420 reviews)</div>
+        <button class="btn-book" onclick="location.href='booking.html'">Book Appointment</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="section">
+  <div class="section-header">
+    <div class="section-tag">HOW IT WORKS</div>
+    <h2 class="section-title">Healthcare Made Simple</h2>
+    <p class="section-desc">From registration to recovery, we make your healthcare journey smooth and stress-free.</p>
+  </div>
+  <div class="steps-grid">
+    <div class="step-card">
+      <div class="step-num">1</div>
+      <div class="step-title">Create Your Profile</div>
+      <div class="step-desc">Sign up in seconds and build your complete health profile securely.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">2</div>
+      <div class="step-title">Choose a Specialist</div>
+      <div class="step-desc">Browse our network of 500+ verified doctors and pick your match.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">3</div>
+      <div class="step-title">Book Your Slot</div>
+      <div class="step-desc">Pick a date and time that works for you — online or in-clinic.</div>
+    </div>
+    <div class="step-card">
+      <div class="step-num">4</div>
+      <div class="step-title">Get Expert Care</div>
+      <div class="step-desc">Attend your appointment and receive world-class medical care.</div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="section-header">
+    <div class="section-tag">PATIENT STORIES</div>
+    <h2 class="section-title">Trusted by Thousands</h2>
+    <p class="section-desc">Real stories from real patients who experienced the MediCare+ difference.</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Booking was incredibly easy and Dr. Ahsan was outstanding. I got my heart checkup done within 24 hours of booking. Truly world-class service!"</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80&fit=crop&crop=faces" alt="Patient"/>
+        <div>
+          <div class="author-name">Bilal Hassan</div>
+          <div class="author-role">Cardiac Patient, Lahore</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">"Dr. Sara helped my mother recover from a serious neurological condition. The staff was compassionate and the facility is top-notch. Highly recommended!"</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=100&q=80&fit=crop&crop=faces" alt="Patient"/>
+        <div>
+          <div class="author-name">Fatima Noor</div>
+          <div class="author-role">Family Member, Multan</div>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial-card">
+      <p class="testimonial-text">"My son's pediatric appointments are always smooth. Dr. Amna is so gentle with kids. The online dashboard makes tracking health records a breeze!"</p>
+      <div class="testimonial-author">
+        <img class="author-avatar" src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80&fit=crop&crop=faces" alt="Patient"/>
+        <div>
+          <div class="author-name">Kamran Ali</div>
+          <div class="author-role">Parent, Islamabad</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="section-tag">GET STARTED TODAY</div>
+  <h2 class="cta-title">Ready to Take Charge of Your Health?</h2>
+  <p class="cta-desc">Join over 50,000 patients who trust MediCare+ for their healthcare needs. Book your first appointment today.</p>
+  <div class="cta-actions">
+    <button class="btn-cta" onclick="location.href='booking.html'">📅 Book an Appointment</button>
+    <button class="btn-outline" onclick="location.href='dashboard.html'">Explore Dashboard</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-logo">MediCare+</div>
+      <p class="footer-desc">Pakistan's leading digital healthcare platform connecting patients with top specialists for a healthier tomorrow.</p>
+    </div>
+    <div>
+      <div class="footer-heading">Services</div>
+      <ul class="footer-links">
+        <li><a href="#">Cardiology</a></li>
+        <li><a href="#">Neurology</a></li>
+        <li><a href="#">Orthopedics</a></li>
+        <li><a href="#">Pediatrics</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Company</div>
+      <ul class="footer-links">
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Our Doctors</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Support</div>
+      <ul class="footer-links">
+        <li><a href="#">Help Center</a></li>
+        <li><a href="#">Emergency: 1122</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+        <li><a href="#">Terms of Use</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© 2024 MediCare+ — Smart Healthcare for Pakistan. All rights reserved.</div>
+</footer>
+
+</body>
+</html>

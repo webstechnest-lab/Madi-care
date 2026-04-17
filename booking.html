@@ -1,0 +1,987 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover"/>
+  <title>MediCare+ | Book Appointment</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet"/>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    :root {
+      --blue-dark: #1a3a8f;
+      --blue-mid: #2155cd;
+      --blue-light: #3b82f6;
+      --blue-pale: #e8f0fe;
+      --green: #22c55e;
+      --white: #ffffff;
+      --text: #1e293b;
+      --text-light: #64748b;
+      --bg: #f0f5ff;
+      --radius: 16px;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    /* --- NAVIGATION (mobile-first) --- */
+    nav {
+      background: white;
+      padding: 12px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(33, 85, 205, 0.07);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    .logo-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--blue-mid);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      font-size: 1.1rem;
+    }
+
+    .logo-text {
+      font-size: 1.2rem;
+      font-weight: 900;
+      color: var(--blue-dark);
+      white-space: nowrap;
+    }
+
+    .logo-text span {
+      color: var(--blue-light);
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+      order: 2;
+      width: 100%;
+      justify-content: center;
+      margin-top: 4px;
+    }
+
+    nav ul a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .nav-btns {
+      display: flex;
+      gap: 8px;
+      margin-left: auto;
+    }
+
+    .btn-outline {
+      padding: 7px 14px;
+      border: 2px solid var(--blue-mid);
+      border-radius: 50px;
+      color: var(--blue-mid);
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      background: transparent;
+      font-size: 0.8rem;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      padding: 7px 14px;
+      background: var(--blue-mid);
+      border-radius: 50px;
+      color: white;
+      font-weight: 800;
+      border: none;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    /* --- PAGE HEADER (mobile optimized) --- */
+    .page-header {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      padding: 32px 16px 28px;
+      color: white;
+    }
+
+    .page-header h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.7rem;
+      margin-bottom: 6px;
+      line-height: 1.2;
+    }
+
+    .page-header p {
+      opacity: 0.8;
+      font-size: 0.9rem;
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.75rem;
+      opacity: 0.7;
+      margin-bottom: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* --- MAIN LAYOUT (fully responsive) --- */
+    .booking-layout {
+      max-width: 1100px;
+      margin: -24px auto 50px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* on tablet+ we use grid but not breaking mobile */
+    @media (min-width: 900px) {
+      .booking-layout {
+        display: grid;
+        grid-template-columns: 1fr 340px;
+        gap: 24px;
+        padding: 0 20px;
+      }
+    }
+
+    /* CARDS */
+    .card {
+      background: white;
+      border-radius: var(--radius);
+      box-shadow: 0 4px 20px rgba(33, 85, 205, 0.09);
+      overflow: hidden;
+      width: 100%;
+    }
+
+    .card-header {
+      padding: 18px 20px 0;
+    }
+
+    .step-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.7rem;
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-weight: 900;
+      font-size: 1rem;
+      line-height: 1.35;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin-bottom: 8px;
+    }
+
+    .card-body {
+      padding: 16px 20px 24px;
+    }
+
+    /* SPECIALTY GRID - mobile */
+    .specialty-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 500px) {
+      .specialty-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .spec-btn {
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      gap: 10px;
+      padding: 12px 12px;
+      border-radius: 14px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: var(--text);
+      transition: all 0.2s;
+      width: 100%;
+      text-align: left;
+    }
+
+    .spec-icon {
+      font-size: 1.5rem;
+    }
+
+    .spec-btn.selected {
+      border-color: var(--blue-mid);
+      background: var(--blue-pale);
+      color: var(--blue-mid);
+    }
+
+    /* DOCTOR CARDS */
+    .doctor-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .doc-select-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      transition: all 0.2s;
+      background: white;
+      width: 100%;
+    }
+
+    .doc-select-card.selected {
+      border-color: var(--blue-mid);
+      background: var(--blue-pale);
+    }
+
+    .doc-img {
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+
+    .doc-details {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .doc-name {
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+
+    .doc-spec {
+      font-size: 0.7rem;
+      color: var(--blue-mid);
+      font-weight: 800;
+      margin: 2px 0;
+    }
+
+    .doc-meta {
+      font-size: 0.68rem;
+      color: var(--text-light);
+    }
+
+    .doc-rating {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #f59e0b;
+    }
+
+    .doc-avail {
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.65rem;
+      font-weight: 800;
+      background: #dcfce7;
+      color: #15803d;
+      flex-shrink: 0;
+      white-space: nowrap;
+    }
+
+    /* DATE ROW */
+    .date-row {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      scrollbar-width: thin;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .date-btn {
+      flex-shrink: 0;
+      padding: 8px 12px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      background: white;
+      cursor: pointer;
+      text-align: center;
+      font-family: 'Nunito', sans-serif;
+      transition: all 0.2s;
+      min-width: 70px;
+    }
+
+    .date-day {
+      font-size: 0.65rem;
+      font-weight: 800;
+      opacity: 0.7;
+    }
+
+    .date-num {
+      font-size: 1rem;
+      font-weight: 900;
+    }
+
+    .date-mon {
+      font-size: 0.6rem;
+      font-weight: 700;
+    }
+
+    .date-btn.selected {
+      border-color: var(--blue-mid);
+      background: var(--blue-mid);
+      color: white;
+    }
+
+    /* SLOTS */
+    .slots-label {
+      font-weight: 800;
+      font-size: 0.8rem;
+      color: var(--text-light);
+      margin: 12px 0 10px;
+    }
+
+    .slots-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+
+    @media (min-width: 480px) {
+      .slots-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 640px) {
+      .slots-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .slot-btn {
+      padding: 10px 6px;
+      border-radius: 10px;
+      border: 2px solid #e2e8f0;
+      background: white;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-weight: 800;
+      font-size: 0.75rem;
+      color: var(--text);
+      text-align: center;
+      transition: all 0.2s;
+    }
+
+    .slot-btn.selected {
+      border-color: var(--blue-mid);
+      background: var(--blue-mid);
+      color: white;
+    }
+
+    .slot-btn.booked {
+      background: #f1f5f9;
+      color: #94a3b8;
+      cursor: not-allowed;
+      border-color: #e2e8f0;
+      text-decoration: line-through;
+      opacity: 0.7;
+    }
+
+    /* FORM */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+    }
+
+    @media (min-width: 550px) {
+      .form-grid {
+        grid-template-columns: 1fr 1fr;
+      }
+      .form-group.full {
+        grid-column: span 2;
+      }
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-label {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .form-input,
+    .form-select,
+    .form-textarea {
+      padding: 10px 12px;
+      border: 2px solid #e2e8f0;
+      border-radius: 12px;
+      font-family: 'Nunito', sans-serif;
+      font-size: 0.85rem;
+      background: white;
+      transition: border-color 0.2s;
+      outline: none;
+      width: 100%;
+    }
+
+    .form-textarea {
+      min-height: 80px;
+      resize: vertical;
+    }
+
+    /* SUMMARY CARD (sticky only on desktop) */
+    .summary-card {
+      width: 100%;
+    }
+
+    @media (min-width: 900px) {
+      .summary-card {
+        position: sticky;
+        top: 90px;
+      }
+    }
+
+    .summary-header {
+      background: linear-gradient(135deg, var(--blue-dark), var(--blue-mid));
+      padding: 18px 20px;
+      color: white;
+    }
+
+    .summary-title {
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    .summary-sub {
+      font-size: 0.7rem;
+      opacity: 0.8;
+    }
+
+    .summary-body {
+      padding: 18px 20px;
+    }
+
+    .summary-doctor-row {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+
+    .summary-doc-img {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      object-fit: cover;
+    }
+
+    .summary-doc-name {
+      font-weight: 900;
+      font-size: 0.9rem;
+    }
+
+    .summary-doc-spec {
+      font-size: 0.7rem;
+      color: var(--blue-mid);
+      font-weight: 800;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      font-size: 0.8rem;
+    }
+
+    .summary-label {
+      color: var(--text-light);
+      font-weight: 700;
+    }
+
+    .summary-val {
+      font-weight: 800;
+      color: var(--text);
+      text-align: right;
+    }
+
+    .summary-divider {
+      border: none;
+      border-top: 1px solid #e2e8f0;
+      margin: 14px 0;
+    }
+
+    .fee-row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 14px;
+      background: var(--blue-pale);
+      border-radius: 12px;
+      margin: 16px 0;
+    }
+
+    .total-label {
+      font-weight: 900;
+      font-size: 0.9rem;
+      color: var(--blue-dark);
+    }
+
+    .total-val {
+      font-weight: 900;
+      font-size: 1.1rem;
+      color: var(--blue-mid);
+    }
+
+    .btn-confirm {
+      width: 100%;
+      padding: 14px;
+      background: var(--blue-mid);
+      border-radius: 60px;
+      color: white;
+      font-weight: 900;
+      font-family: 'Nunito', sans-serif;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: all 0.2s;
+    }
+
+    .btn-cancel {
+      width: 100%;
+      padding: 12px;
+      background: transparent;
+      border-radius: 60px;
+      color: var(--text-light);
+      font-weight: 800;
+      border: 2px solid #e2e8f0;
+      cursor: pointer;
+      font-size: 0.8rem;
+      margin-top: 8px;
+    }
+
+    .secure-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.7rem;
+      color: var(--text-light);
+      margin-top: 14px;
+      font-weight: 700;
+    }
+
+    /* MODAL */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.6);
+      z-index: 500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-overlay.active {
+      display: flex;
+    }
+
+    .modal {
+      background: white;
+      border-radius: 28px;
+      padding: 32px 24px;
+      text-align: center;
+      max-width: 380px;
+      width: 100%;
+      box-shadow: 0 30px 50px rgba(0, 0, 0, 0.3);
+    }
+
+    .modal-icon {
+      font-size: 3.2rem;
+      margin-bottom: 12px;
+    }
+
+    .modal-title {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+
+    .modal-desc {
+      font-size: 0.85rem;
+      color: var(--text-light);
+      margin-bottom: 20px;
+      line-height: 1.4;
+    }
+
+    .modal-ref {
+      background: var(--blue-pale);
+      border-radius: 14px;
+      padding: 10px;
+      margin-bottom: 20px;
+    }
+
+    .modal-ref-label {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: var(--text-light);
+    }
+
+    .modal-ref-val {
+      font-size: 1rem;
+      font-weight: 900;
+      color: var(--blue-mid);
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 12px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-modal-primary,
+    .btn-modal-outline {
+      padding: 10px 20px;
+      border-radius: 50px;
+      font-weight: 800;
+      font-family: 'Nunito', sans-serif;
+      cursor: pointer;
+      border: none;
+      font-size: 0.85rem;
+    }
+
+    .btn-modal-primary {
+      background: var(--blue-mid);
+      color: white;
+    }
+
+    .btn-modal-outline {
+      background: transparent;
+      border: 2px solid #e2e8f0;
+      color: var(--text);
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a class="logo" href="#">
+    <div class="logo-icon">🏥</div>
+    <div class="logo-text">Medi<span>Care+</span></div>
+  </a>
+  <div class="nav-btns">
+    <button class="btn-outline" onclick="location.href='dashboard.html'">Dashboard</button>
+  </div>
+  <ul>
+    <li><a href="#">Home</a></li>
+    <li><a href="#">Services</a></li>
+    <li><a href="#">Doctors</a></li>
+  </ul>
+</nav>
+
+<div class="page-header">
+  <div class="breadcrumb">
+    <a href="#">Home</a> › <span>Book Appointment</span>
+  </div>
+  <h1>Book an Appointment</h1>
+  <p>Choose specialty, doctor, date & time — confirm in seconds.</p>
+</div>
+
+<div class="booking-layout">
+  <div class="booking-form">
+    <!-- STEP 1: SPECIALTY -->
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="step-badge">🏥 Step 1</div>
+        <div class="card-title">Choose a Specialty</div>
+        <div class="card-sub">Select the medical department you need help with.</div>
+      </div>
+      <div class="card-body">
+        <div class="specialty-grid">
+          <button class="spec-btn selected" data-spec="Cardiology">
+            <span class="spec-icon">❤️</span>Cardiology
+          </button>
+          <button class="spec-btn" data-spec="Neurology">
+            <span class="spec-icon">🧠</span>Neurology
+          </button>
+          <button class="spec-btn" data-spec="Orthopedics">
+            <span class="spec-icon">🦴</span>Orthopedics
+          </button>
+          <button class="spec-btn" data-spec="Ophthalmology">
+            <span class="spec-icon">👁️</span>Ophthalmology
+          </button>
+          <button class="spec-btn" data-spec="Pediatrics">
+            <span class="spec-icon">👶</span>Pediatrics
+          </button>
+          <button class="spec-btn" data-spec="General Medicine">
+            <span class="spec-icon">🩺</span>General Medicine
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: DOCTOR -->
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="step-badge">👨‍⚕️ Step 2</div>
+        <div class="card-title">Select a Doctor</div>
+        <div class="card-sub">Choose from our available specialists.</div>
+      </div>
+      <div class="card-body">
+        <div class="doctor-list">
+          <div class="doc-select-card selected" data-doc-name="Dr. Ahsan Malik" data-doc-spec="Senior Cardiologist" data-doc-img="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&q=80&fit=crop&crop=faces">
+            <img class="doc-img" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&q=80&fit=crop&crop=faces" alt="Dr. Ahsan"/>
+            <div class="doc-details">
+              <div class="doc-name">Dr. Ahsan Malik</div>
+              <div class="doc-spec">Senior Cardiologist</div>
+              <div class="doc-meta">15 yrs exp · MBBS, FCPS Cardiology</div>
+              <div class="doc-rating">★★★★★ 4.9 (312)</div>
+            </div>
+            <span class="doc-avail">Available</span>
+          </div>
+          <div class="doc-select-card" data-doc-name="Dr. Bilal Qureshi" data-doc-spec="Interventional Cardiologist" data-doc-img="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=100&q=80&fit=crop&crop=faces">
+            <img class="doc-img" src="https://images.unsplash.com/photo-1622253692010-333f2da6031d?w=100&q=80&fit=crop&crop=faces" alt="Dr. Bilal"/>
+            <div class="doc-details">
+              <div class="doc-name">Dr. Bilal Qureshi</div>
+              <div class="doc-spec">Interventional Cardiologist</div>
+              <div class="doc-meta">12 yrs exp · MBBS, PhD Cardiology</div>
+              <div class="doc-rating">★★★★★ 4.8 (198)</div>
+            </div>
+            <span class="doc-avail">Available</span>
+          </div>
+          <div class="doc-select-card" data-doc-name="Dr. Sara Rehman" data-doc-spec="Cardiac Electrophysiologist" data-doc-img="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&q=80&fit=crop&crop=faces">
+            <img class="doc-img" src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?w=100&q=80&fit=crop&crop=faces" alt="Dr. Sara"/>
+            <div class="doc-details">
+              <div class="doc-name">Dr. Sara Rehman</div>
+              <div class="doc-spec">Cardiac Electrophysiologist</div>
+              <div class="doc-meta">10 yrs exp · MBBS, MRCP</div>
+              <div class="doc-rating">★★★★☆ 4.7 (156)</div>
+            </div>
+            <span class="doc-avail">Available</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 3: DATE & TIME -->
+    <div class="card" style="margin-bottom: 20px;">
+      <div class="card-header">
+        <div class="step-badge">📅 Step 3</div>
+        <div class="card-title">Choose Date & Time</div>
+        <div class="card-sub">Select your preferred appointment slot.</div>
+      </div>
+      <div class="card-body">
+        <div class="date-row" id="dateRow"></div>
+        <div class="slots-label">🕐 Morning Slots</div>
+        <div class="slots-grid" style="margin-bottom: 16px;">
+          <button class="slot-btn booked">09:00 AM</button>
+          <button class="slot-btn selected" data-time="10:00 AM">10:00 AM</button>
+          <button class="slot-btn" data-time="11:00 AM">11:00 AM</button>
+          <button class="slot-btn booked">11:30 AM</button>
+        </div>
+        <div class="slots-label">🌤 Afternoon Slots</div>
+        <div class="slots-grid">
+          <button class="slot-btn" data-time="01:00 PM">01:00 PM</button>
+          <button class="slot-btn" data-time="02:00 PM">02:00 PM</button>
+          <button class="slot-btn booked">03:00 PM</button>
+          <button class="slot-btn" data-time="04:00 PM">04:00 PM</button>
+          <button class="slot-btn" data-time="05:00 PM">05:00 PM</button>
+          <button class="slot-btn" data-time="06:00 PM">06:00 PM</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 4: PATIENT INFO -->
+    <div class="card">
+      <div class="card-header">
+        <div class="step-badge">📋 Step 4</div>
+        <div class="card-title">Patient Information</div>
+        <div class="card-sub">Fill in your details for the appointment.</div>
+      </div>
+      <div class="card-body">
+        <div class="form-grid">
+          <div class="form-group"><label class="form-label">First Name *</label><input class="form-input" type="text" value="Rahul" placeholder="First name"></div>
+          <div class="form-group"><label class="form-label">Last Name *</label><input class="form-input" type="text" value="Sharma" placeholder="Last name"></div>
+          <div class="form-group"><label class="form-label">Mobile Number *</label><input class="form-input" type="tel" value="+92 311 1234567"></div>
+          <div class="form-group"><label class="form-label">Date of Birth *</label><input class="form-input" type="date" value="1990-05-15"></div>
+          <div class="form-group"><label class="form-label">Gender *</label><select class="form-select"><option>Male</option><option>Female</option></select></div>
+          <div class="form-group"><label class="form-label">Blood Group</label><select class="form-select"><option>B+</option><option>A+</option></select></div>
+          <div class="form-group full"><label class="form-label">Reason for Visit</label><textarea class="form-textarea">Chest discomfort and occasional shortness of breath for the past 2 weeks.</textarea></div>
+          <div class="form-group full"><label class="form-label">Known Allergies</label><input class="form-input" type="text" value="Penicillin"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SUMMARY SIDEBAR -->
+  <div>
+    <div class="card summary-card">
+      <div class="summary-header">
+        <div class="summary-title">Appointment Summary</div>
+        <div class="summary-sub">Review your booking details</div>
+      </div>
+      <div class="summary-body">
+        <div class="summary-doctor-row">
+          <img class="summary-doc-img" id="summaryDocImg" src="https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?w=100&q=80&fit=crop&crop=faces" alt="Doctor"/>
+          <div>
+            <div class="summary-doc-name" id="summaryDocName">Dr. Ahsan Malik</div>
+            <div class="summary-doc-spec" id="summaryDocSpec">Senior Cardiologist</div>
+          </div>
+        </div>
+        <hr class="summary-divider"/>
+        <div class="summary-row"><span class="summary-label">Department</span><span class="summary-val" id="summaryDept">Cardiology</span></div>
+        <div class="summary-row"><span class="summary-label">Date</span><span class="summary-val" id="summaryDate">Thu, Apr 17</span></div>
+        <div class="summary-row"><span class="summary-label">Time</span><span class="summary-val" id="summaryTime">10:00 AM</span></div>
+        <div class="summary-row"><span class="summary-label">Type</span><span class="summary-val">In-Clinic Consultation</span></div>
+        <hr class="summary-divider"/>
+        <div class="fee-row"><span class="fee-label">Consultation Fee</span><span class="fee-val">₨ 2,500</span></div>
+        <div class="fee-row"><span class="fee-label">Booking Fee</span><span class="fee-val">₨ 200</span></div>
+        <div class="fee-row"><span class="fee-label">Taxes</span><span class="fee-val">₨ 135</span></div>
+        <div class="total-row"><span class="total-label">Total Amount</span><span class="total-val">₨ 2,835</span></div>
+        <button class="btn-confirm" onclick="confirmBooking()">✅ Confirm Appointment</button>
+        <button class="btn-cancel" onclick="location.href='index.html'">Cancel</button>
+        <div class="secure-note">🔒 Secure & encrypted booking</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal-overlay" id="successModal">
+  <div class="modal">
+    <div class="modal-icon">🎉</div>
+    <div class="modal-title">Appointment Confirmed!</div>
+    <p class="modal-desc">Your appointment with <strong id="modalDocName">Dr. Ahsan Malik</strong> has been successfully booked.</p>
+    <div class="modal-ref"><div class="modal-ref-label">BOOKING REFERENCE</div><div class="modal-ref-val" id="modalRef">MC-2024-08432</div></div>
+    <div class="modal-actions"><button class="btn-modal-primary" onclick="location.href='dashboard.html'">View Dashboard</button><button class="btn-modal-outline" onclick="closeModal()">Book Another</button></div>
+  </div>
+</div>
+
+<script>
+  // dynamic dates
+  const dateRow = document.getElementById('dateRow');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+  const today = new Date();
+  for (let i = 1; i <= 10; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const btn = document.createElement('button');
+    btn.className = 'date-btn' + (i === 1 ? ' selected' : '');
+    btn.innerHTML = `<div class="date-day">${days[d.getDay()]}</div><div class="date-num">${d.getDate()}</div><div class="date-mon">${months[d.getMonth()]}</div>`;
+    btn.onclick = function() {
+      document.querySelectorAll('.date-btn').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      const dateText = `${days[d.getDay()]}, ${months[d.getMonth()]} ${d.getDate()}`;
+      document.getElementById('summaryDate').textContent = dateText;
+    };
+    dateRow.appendChild(btn);
+  }
+
+  // specialty selection
+  const specBtns = document.querySelectorAll('.spec-btn');
+  specBtns.forEach(btn => {
+    btn.addEventListener('click', function() {
+      specBtns.forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      document.getElementById('summaryDept').textContent = this.getAttribute('data-spec') || this.innerText.replace(/[❤️🧠🦴👁️👶🩺]/g, '').trim();
+    });
+  });
+
+  // doctor selection
+  const docCards = document.querySelectorAll('.doc-select-card');
+  function updateDoctorSummary(card) {
+    const name = card.getAttribute('data-doc-name');
+    const spec = card.getAttribute('data-doc-spec');
+    const imgSrc = card.querySelector('.doc-img')?.src || card.getAttribute('data-doc-img');
+    if (name) document.getElementById('summaryDocName').innerText = name;
+    if (spec) document.getElementById('summaryDocSpec').innerText = spec;
+    if (imgSrc) document.getElementById('summaryDocImg').src = imgSrc;
+  }
+  docCards.forEach(card => {
+    card.addEventListener('click', function() {
+      docCards.forEach(c => c.classList.remove('selected'));
+      this.classList.add('selected');
+      updateDoctorSummary(this);
+    });
+  });
+  updateDoctorSummary(document.querySelector('.doc-select-card.selected'));
+
+  // time slot selection
+  const slotBtns = document.querySelectorAll('.slot-btn:not(.booked)');
+  slotBtns.forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      document.querySelectorAll('.slot-btn:not(.booked)').forEach(b => b.classList.remove('selected'));
+      this.classList.add('selected');
+      document.getElementById('summaryTime').textContent = this.getAttribute('data-time') || this.innerText;
+    });
+  });
+  // initial time sync
+  const initialSelectedSlot = document.querySelector('.slot-btn.selected');
+  if(initialSelectedSlot) document.getElementById('summaryTime').textContent = initialSelectedSlot.getAttribute('data-time') || initialSelectedSlot.innerText;
+
+  window.confirmBooking = function() {
+    const docName = document.getElementById('summaryDocName').innerText;
+    document.getElementById('modalDocName').innerText = docName; };     
